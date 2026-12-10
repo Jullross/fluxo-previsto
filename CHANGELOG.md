@@ -2,6 +2,7 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| v46 | 10/12/2026 | Seu dia a dia: análise automática dos gastos avulsos (até 60 dias) por tipo (transporte, comida fora, mercado, compras, saúde, Pix), por dia da semana e com os pontuais à parte; a média por conta e dia da semana entra na previsão de amanhã em diante (pode desligar), deixando sobra, termômetro, "pode gastar por dia" e desafio com o ritmo real. Recalcula sozinha a cada lançamento |
 | v45 | 10/12/2026 | Abertura: com a sessão salva no aparelho, o app mostra o logo enquanto confere a conta e vai direto para o Início, sem piscar a tela de login; sem sessão, o login aparece na hora. Bibliotecas de PDF carregam depois, sem atrasar a abertura |
 | v44 | 22/11/2026 | Planos: compras e gastos que você pretende ter (num dia, num período ou sem data), com valor estimado e motivo; mostram se cabem com folga, se apertam ou não cabem, quanto guardar por mês até lá e, sem data, a partir de quando cabem. Só entram na previsão se você ligar "Contar na previsão"; "Virou gasto" abre o lançamento preenchido; bandeirinha no calendário; o assistente conhece os planos |
 | v43 | 22/11/2026 | Desafio do mês: a folga de cada mês é medida daquele mês em diante; um aperto de hoje (antes do salário) não zera mais as sugestões dos meses seguintes |

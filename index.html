@@ -1004,6 +1004,30 @@ body:not(.locked) #auth{display:none!important}
 .plan-fit{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}
 .plan-fit i{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:0 0 auto}
 .plan-fit.go i{background:var(--go)} .plan-fit.care i{background:var(--care)} .plan-fit.stop i{background:var(--stop)}
+
+.dd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dd-kpis > div{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dd-kpis b{font-size:clamp(14px,3.9vw,20px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-bars{display:flex;flex-direction:column;gap:10px}
+.dd-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.dd-row .n{display:flex;flex-direction:column;font-size:13.5px;font-weight:500;min-width:0}
+.dd-row .n .sub{font-size:11.5px;font-weight:400}
+.dd-row .bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.dd-row .bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.dd-row .v{white-space:nowrap;font-size:13.5px;text-align:right}
+.dd-row .v .sub{font-size:11px}
+.dd-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.dd-week > div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.dd-week .col{height:70px;width:100%;max-width:28px;display:flex;align-items:flex-end;background:var(--surface-2);border-radius:8px;overflow:hidden}
+.dd-week .col i{display:block;width:100%;background:color-mix(in srgb,var(--accent) 70%,transparent);border-radius:8px}
+.dd-week .today .col i{background:var(--accent)} .dd-week .today .sub{color:var(--fg);font-weight:700}
+.dd-tips{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.dd-tips p{margin:0}
+.dd-pont{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.dd-pont > div{display:flex;justify-content:space-between;gap:10px}
+.mh-dd{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:10px;border:0;background:none;padding:0;color:var(--muted);font-size:13px;text-align:left}
+.mh-dd b{color:var(--fg)}
+.item.dd-sum{width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);cursor:pointer}
 /* ===== Impressão / salvar como PDF pelo navegador ===== */
 @media print{
   :root{--bg:#fff;--surface:#fff;--surface-2:#f2f3f6;--line:#d9dde6;--fg:#141922;--muted:#566074;--faint:#949cad;--accent:#0d9488;--accent-ink:#fff;--cal-bal:#0369a1;--go-text:#047857;--stop-text:#dc2626;--care-text:#b45309;color-scheme:light}
@@ -1200,6 +1224,7 @@ setTimeout(function(){ document.body.classList.remove('booting'); }, 8000);
     <div class="more-grid">
       <button type="button" data-more="of" data-of hidden><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></span>Open Finance</button>
       <button type="button" data-more="ai"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>Assistente</button>
+      <button type="button" data-more="dd"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>Seu dia a dia</button>
       <button type="button" data-more="check"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Conferir saldo</button>
       <button type="button" data-more="banks"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M12 3 3 8h18z"/></svg></span>Bancos e cartões</button>
       <button type="button" data-more="import"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></span>Sincronizar extrato</button>
@@ -1636,6 +1661,17 @@ setTimeout(function(){ document.body.classList.remove('booting'); }, 8000);
   </form>
 </div>
 
+<!-- Modal: dia a dia -->
+<div class="overlay" id="m-dd" hidden>
+  <div class="sheet flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <div><h3 class="disp text-xl font-bold">Seu dia a dia</h3><div class="sub">Como você gasta de verdade no que não é fixo</div></div>
+      <button type="button" class="btn btn-ghost" data-close aria-label="Fechar"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="flex flex-col gap-4" id="dd-body"></div>
+  </div>
+</div>
+
 <!-- Modal: conta -->
 <div class="overlay" id="m-account" hidden>
   <div class="sheet flex flex-col gap-4">
@@ -1667,7 +1703,7 @@ setTimeout(function(){ document.body.classList.remove('booting'); }, 8000);
 
 <script>
 (() => {
-const ICONS = {"flag": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 16v-4.5M12 8h.01\"/>", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M12 7v7M9 11l3 3 3-3\"/>", "zap": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>", "umbrella": "<path d=\"M22 12a10 10 0 0 0-20 0z\"/><path d=\"M12 12v7a2 2 0 0 0 4 0M12 2v1\"/>", "pencil": "<path d=\"M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/>", "sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "card": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2.5\"/><path d=\"M2.5 10h19M6.5 15h4\"/>", "bank": "<path d=\"M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M12 3 3 8h18z\"/>", "sync": "<path d=\"M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M4 20h16\"/>", "bell": "<path d=\"M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "sliders": "<path d=\"M4 7h10M18 7h2M4 17h4M12 17h8\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"17\" r=\"2\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "calendar": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>", "chevl": "<path d=\"m15 18-6-6 6-6\"/>", "chevr": "<path d=\"m9 18 6-6-6-6\"/>", "chevl2": "<path d=\"m11 17-5-5 5-5M18 17l-5-5 5-5\"/>", "chevr2": "<path d=\"m6 17 5-5-5-5M13 17l5-5-5-5\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z\"/><path d=\"M2 21c0-3 1.9-5.4 5.1-6\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "rocket": "<path d=\"M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/><path d=\"M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5\"/>", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9z\"/><path d=\"M2 9h20M12 22 8 9l4-6 4 6z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z\"/>", "device": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M12 18h.01\"/>", "loader": "<path d=\"M21 12a9 9 0 1 1-6.2-8.6\"/>", "alert": "<path d=\"m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "flask": "<path d=\"M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3\"/><path d=\"M7 15h10\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>"};
+const ICONS = {"trend": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>", "flag": "<path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 16v-4.5M12 8h.01\"/>", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M12 7v7M9 11l3 3 3-3\"/>", "zap": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>", "umbrella": "<path d=\"M22 12a10 10 0 0 0-20 0z\"/><path d=\"M12 12v7a2 2 0 0 0 4 0M12 2v1\"/>", "pencil": "<path d=\"M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/>", "sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "card": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2.5\"/><path d=\"M2.5 10h19M6.5 15h4\"/>", "bank": "<path d=\"M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M12 3 3 8h18z\"/>", "sync": "<path d=\"M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M4 20h16\"/>", "bell": "<path d=\"M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "sliders": "<path d=\"M4 7h10M18 7h2M4 17h4M12 17h8\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"17\" r=\"2\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "calendar": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/>", "chevl": "<path d=\"m15 18-6-6 6-6\"/>", "chevr": "<path d=\"m9 18 6-6-6-6\"/>", "chevl2": "<path d=\"m11 17-5-5 5-5M18 17l-5-5 5-5\"/>", "chevr2": "<path d=\"m6 17 5-5-5-5M13 17l5-5-5-5\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z\"/><path d=\"M2 21c0-3 1.9-5.4 5.1-6\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "rocket": "<path d=\"M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/><path d=\"M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5\"/>", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9z\"/><path d=\"M2 9h20M12 22 8 9l4-6 4 6z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z\"/>", "device": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2.5\"/><path d=\"M12 18h.01\"/>", "loader": "<path d=\"M21 12a9 9 0 1 1-6.2-8.6\"/>", "alert": "<path d=\"m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "flask": "<path d=\"M9 3h6M10 3v6.5L4.5 19A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3\"/><path d=\"M7 15h10\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>"};
 const ic = (n, size=16) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const KEY = 'fluxo-previsto-v1';
 const MN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1843,7 +1879,7 @@ function debtToEntry(d){
   return {...base, type:'single', amount:amt, start:m, day: m===CUR?TODAY:10};
 }
 const debtEntries = (exceptId) => (S.debts||[]).filter(d=>d.simulate && d.id!==exceptId).map(debtToEntry);
-const allEntries = () => [...S.entries, ...debtEntries(), ...vaultEntries(), ...fatEntries(), ...planEntries()];
+const allEntries = () => [...S.entries, ...debtEntries(), ...vaultEntries(), ...fatEntries(), ...planEntries(), ...ddEntries()];
 
 /* ---------- Faturas de cartão: baixa, pagamento parcial e saldo em aberto ---------- */
 // S.faturas["<cartão>|AAAA-MM"] = {paid, juros, from, src}. Sem registro, a fatura segue o pago/pendente de cada compra.
@@ -2283,7 +2319,8 @@ function health(Pset){
   const fut = Pset.filter(r=>r.m>=CUR).slice(0,12);
   const avgIn = fut.reduce((s,r)=>s+r.ownIn,0)/Math.max(fut.length,1);
   const rem = daysIn(CUR)-TODAY+1, daily = lo.free/rem, ratio = lo.min/Math.max(avgIn,1);
-  const teto = Math.min(daily, cp.metaHoje);
+  const routine = (S.settings||{}).ddOff ? 0 : (dayToDay().ok ? dayToDay().cashDaily : 0);
+  const extra = Math.min(daily, cp.metaHoje), teto = extra + routine;
   const why=[];
   if (lo.min<0) why.push(`em ${dLabel(lo.at.m,lo.at.d)} a conta chega a ${fmt(lo.min)}`);
   else {
@@ -2295,7 +2332,7 @@ function health(Pset){
   const level = lo.min<0 ? 'red' : why.length ? 'yellow' : 'green';
   let pos = ratio<0 ? 33*Math.max(0,1+ratio/0.5) : ratio<0.15 ? 33+33*ratio/0.15 : 66+34*Math.min(1,(ratio-0.15)/0.45);
   if (level==='yellow') pos=Math.min(Math.max(pos,36),62);
-  return {...lo, rem, daily, teto, level, avgIn, why, cp, pos:Math.min(97,Math.max(3,pos))};
+  return {...lo, rem, daily, teto, extra, routine, level, avgIn, why, cp, pos:Math.min(97,Math.max(3,pos))};
 }
 const LV = {
   green:{t:'Confortável', s:'Folga garantida', c:'var(--go)', d:'Hoje e nos próximos 12 meses nenhum dia fica no vermelho, e sobra margem.'},
@@ -2381,7 +2418,8 @@ function renderMHome(r){
     const spent = r.outs.filter(o=>o.e.type==='single' && !o.third && !o.e.virtual && !o.e.vault && o.done && o.day>=ws && o.day<=TODAY).reduce((a,o)=>a+o.amount,0);
     const budget = Math.max(0, h.teto)*7, pct = budget>0 ? Math.min(100, spent/budget*100) : (spent>0?100:0);
     const lvl = pct>=100?'stop':pct>=75?'care':'go';
-    $('#mh-week').innerHTML = `<div class="mh-week"><div class="mh-row"><span class="mh-cap">Esta semana</span><span class="num mh-cap sm">${fmt(r2(spent))} de ${fmt(r2(budget))}</span></div><div class="mh-bar"><i class="${lvl}" style="width:${pct.toFixed(1)}%"></i></div></div>`;
+    const ddl = (S.settings||{}).ddOff ? '' : ddLine();
+    $('#mh-week').innerHTML = `<div class="mh-week"><div class="mh-row"><span class="mh-cap">Esta semana</span><span class="num mh-cap sm">${fmt(r2(spent))} de ${fmt(r2(budget))}</span></div><div class="mh-bar"><i class="${lvl}" style="width:${pct.toFixed(1)}%"></i></div></div>${ddl?`<button type="button" class="mh-dd" data-dd-open><span>Seu dia a dia: <b class="num">${ddl}</b> já na previsão</span><span class="c-acc">ver análise ›</span></button>`:`<button type="button" class="mh-dd" data-dd-open><span>Análise do seu dia a dia</span><span class="c-acc">ver ›</span></button>`}`;
   } else $('#mh-week').innerHTML='';
   const pick = row => row ? row.outs.filter(o=>!o.done && !o.e.virtual && !o.e.vault && o.e.fat!=='adj' && o.e.id!=='__sim').sort((a,b)=>a.day-b.day) : [];
   let items = pick(r);
@@ -2421,6 +2459,8 @@ function renderHero(r){
       <div class="rate-row"><span>Meta diária hoje, com o saldo em mãos, ${nx}</span><span class="v">${fmt(r2(cp.metaHoje))}/dia</span></div>
       <div class="rate-row"><span>Meta diária projetada do mês, contando com os ${fmt(cp.pendIn)} que ainda vão cair</span><span class="v">${fmt(r2(h.daily))}/dia</span></div>
       <div class="rate-row"><span>Seu ritmo atual (gastos avulsos já pagos ÷ ${TODAY} ${TODAY===1?'dia':'dias'})</span><span class="v">${fmt(r2(cp.pace))}/dia</span></div>
+      ${h.routine>0?`<div class="rate-row"><span>Seu dia a dia (média real, já na previsão) + folga extra de ${fmt(r2(h.extra))}/dia</span><span class="v">${fmt(r2(h.routine))}/dia</span></div>`:''}
+      <button type="button" class="link-btn" data-dd-open style="color:var(--accent);font-weight:600;text-align:left">Ver a análise do seu dia a dia</button>
       <span><span class="pace" style="background:color-mix(in srgb,${over?'var(--stop)':'var(--go)'} 16%,transparent);color:var(${over?'--stop-text':'--go-text'})">${over?'Acima da meta':'Abaixo da meta'}</span></span>
       ${weekendHTML(h.teto, daysIn(CUR)-TODAY+1)}</div>`;
   } else {
@@ -2705,6 +2745,7 @@ function renderLista(r){
       + `<div class="sub">Pagar a fatura pela conta corrente é uma saída só: as compras de dentro dela não somam de novo. Se pagar só uma parte, o resto entra na fatura do mês seguinte como saldo anterior em aberto.</div>`;
     return;
   }
+  const estO = r.outs.filter(o=>o.e.est); r = {...r, outs: r.outs.filter(o=>!o.e.est)};
   const outs = LF==='conta' ? r.outs.filter(o=>!isCardAcc(o.e.accountId)) : r.outs;
   const outSum = a => r2(a.reduce((s,o)=>s+o.amount,0)), doneSum = a => r2(a.filter(o=>o.done).reduce((s,o)=>s+o.amount,0));
   $('#out-sub').innerHTML = `<span class="num">${outs.filter(o=>o.e.fat!=='adj').length}</span> ${outs.length===1?'lançamento':'lançamentos'} · já saiu <span class="num">${fmt(doneSum(outs))}</span> de <span class="num">${fmt(outSum(outs))}</span>`;
@@ -2716,6 +2757,7 @@ function renderLista(r){
   const histOutHTML = hOut.length ? histHead(hOut.length, hOut.reduce((a,o)=>a+o.amount,0)) + hOut.map(o=>itemHTML(o)).join('') : '';
   const noOut = hOut.length && !outs.length;
   $('#list-out').innerHTML = noOut ? histOutHTML : (LF==='conta' ? list(outs,'Nada a pagar pela conta neste mês.') + (r.outs.length>outs.length?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">As compras no cartão estão em <button type="button" class="link-btn" data-lf-go="fat" style="color:var(--accent);font-weight:600">Faturas de Cartão</button>.</div>`:'') : listOutsGrouped(r,'Nada a pagar neste mês.')) + histOutHTML;
+  if (estO.length) $('#list-out').insertAdjacentHTML('beforeend', `<button type="button" class="item dd-sum" data-dd-open><span class="xfer-ic">${ic('trend',14)}</span><div class="body"><div class="name"><span>Dia a dia estimado</span></div><div class="sub">${estO.length} ${estO.length===1?'dia':'dias'} à frente · média dos seus gastos avulsos · toque para ver a análise</div></div><div class="amt num">−${fmt(r2(estO.reduce((a,o)=>a+o.amount,0)))}</div></button>`);
 }
 $$('#lf-seg [data-lf]').forEach(b=>b.onclick=()=>{ LF=b.dataset.lf; pref('lf',LF); render(); animateIn($('#view-lista')); });
 function renderTabs(r){
@@ -2888,13 +2930,15 @@ function renderCal(r){
       <span class="flex items-center gap-3 flex-wrap"><span class="cal-key up">dia de recebimento</span><span class="cal-key lowbal">abaixo da margem de ${fmt(cushion)}</span><span class="cal-key neg">negativo</span></span></div>`;
   const preNote = `<div class="px-4 pt-3 pb-3 sub">${mFull(r.m)} é antes do mês de partida (${mLabel(effBase())}): aqui aparecem só os lançamentos importados, como histórico. Eles não mudam o saldo; o dinheiro que entrou ou saiu antes já está no "saldo no início" de ${mLabel(effBase())}.</div>`;
   if (!selDay || selDay>dim){ dp.innerHTML = PRE ? preNote : summary; return; }
-  const items = r.o.filter(o=>o.day===selDay).concat((r.hist||[]).filter(o=>o.day===selDay));
+  const estDay = r.o.filter(o=>o.day===selDay && o.e.est).reduce((a,o)=>a+o.amount,0);
+  const items = r.o.filter(o=>o.day===selDay && !o.e.est).concat((r.hist||[]).filter(o=>o.day===selDay));
   dp.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 pb-3" style="border-bottom:1px solid var(--line)">
       <div><div class="label">${WD[new Date(y,mo-1,selDay).getDay()]}, ${selDay} de ${MFULL[mo-1].toLowerCase()}${holidayOn(r.m,selDay)?` · Feriado: ${esc(holidayOn(r.m,selDay).name)} (sem expediente bancário)`:''}</div>
         <div class="sub">${PRE?'Antes do mês de partida: só histórico, não altera o saldo':`Saldo no fim do dia: <span class="num ${r.days[selDay]<0?'c-out':'strong'}">${fmt(r.days[selDay])}</span>`}</div></div>
       <div class="flex gap-2"><button class="btn" data-newday="in">+ Entrada neste dia</button><button class="btn btn-primary" data-newday="out">+ Gasto neste dia</button></div>
     </div>
     ${items.length || !XS.some(o=>o.day===selDay) ? list(items,'Nenhum lançamento neste dia.') : ''}${XS.filter(o=>o.day===selDay).map(xferItemHTML).join('')}
+    ${estDay>0?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">Dia a dia estimado neste dia: <b class="num">${fmt(r2(estDay))}</b> (média dos seus gastos avulsos) <button type="button" class="link-btn" data-dd-open style="color:var(--accent);font-weight:600">ver análise</button></div>`:''}
     ${(PLD[selDay]||[]).length?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">${ic('flag',13)} Plano: ${esc(PLD[selDay].join(', '))} <button type="button" class="link-btn" data-go-plans style="color:var(--accent);font-weight:600">ver planos</button></div>`:''}
     <div style="border-top:1px solid var(--line)">${PRE?preNote:summary}</div>`;
   dp.querySelectorAll('[data-newday]').forEach(b=>b.onclick=()=>openEntry(null, r.m, b.dataset.newday, selDay));
@@ -4665,6 +4709,7 @@ $$('[data-more]').forEach(b=>b.onclick=()=>{
   else if (k==='export') $('#btn-export').click();
   else if (k==='settings') openSettings();
   else if (k==='check') openCheck();
+  else if (k==='dd') openDD();
   else if (k==='ai') openAI();
   else if (k==='account') openAccount();
   else if (k==='alerts') openAlerts();
@@ -4691,6 +4736,7 @@ function aiContext(){
     pode_gastar_por_dia: h?r2(h.teto):null, menor_saldo_proximos_12_meses: h?{valor:h.min, em:h.at}:null,
     contas: S.accounts.filter(a=>a.kind!=='card').map(a=>({conta:a.name, saldo_no_banco:a.bank?a.bank.v:null, em:a.bank?a.bank.at:null})),
     contas_ids: S.accounts.map(a=>({id:a.id, nome:a.name, tipo:a.kind==='card'?'cartão':'conta'})),
+    dia_a_dia: (()=>{ const D=dayToDay(); return D.ok ? {media_por_dia:r2(D.daily), por_mes:Math.round(D.monthly), dias_analisados:D.days, na_previsao:!(S.settings||{}).ddOff, por_tipo:D.groups.map(g=>({tipo:g.name, por_mes:Math.round(g.perDay*30.4), vezes:g.n, media:r2(g.avg)})), pontuais:D.pont.slice(0,8).map(x=>x.name+' '+fmt(x.amount))} : null; })(),
     meses: months, cartoes: cards, fixos, parcelados, planos: plans().filter(p=>!p.done).map(p=>({o_que:p.name, motivo:p.reason||null, valor:p.amount, quando:planWhen(p), conta_na_previsao:!!p.count})), gastos_avulsos_ja_feitos_este_mes: gastosMes,
     observacao: 'A projeção só inclui o que está lançado. Gastos que variam (transporte, mercado, Pix avulsos) só entram se estiverem lançados; use os gastos avulsos deste mês para estimar o ritmo.'
   };
@@ -4942,6 +4988,104 @@ $('#pl-form').addEventListener('submit', ev=>{
 $('#pl-cat').innerHTML = catOptions();
 
 monthPicker($('#pl-month')); monthPicker($('#pl-month2'));
+/* ---------- Seu dia a dia: análise dos gastos avulsos (o que não é recorrente nem parcelado) ----------
+   Lê os gastos reais dos últimos até 60 dias, separa por grupo (transporte, comida fora, mercado, compras, Pix...),
+   tira os pontuais (grandes e fora da rotina) e calcula quanto você gasta por dia em cada dia da semana e em cada conta.
+   Essa média entra na previsão a partir de amanhã (pode desligar), então a sobra, o termômetro e o desafio
+   ficam com o seu ritmo de verdade. Recalcula sozinha a cada lançamento novo. */
+const DD_GROUPS = [
+  ['transp','Transporte (Uber, 99, ônibus)', /\buber|\b99\b(?!\s*food)|99pop|99 ?taxi|cabify|indriver|metr[oô]|bilhete|riocard|jae\b|onibus|ônibus|posto|combust|shell|ipiranga|estaciona/i],
+  ['comida','Comida fora e delivery', /ifood|ifd|99\s*food|rappi|restaur|lanche|burger|pizza|bowl|gelat|padar|cookie|cafe|café|bar\b|barraca|a[cç]a[ií]|sushi|food|cosechas|brutus|chama|mestre/i],
+  ['mercado','Mercado', /mercad(?!olivre|o\s*livre|o\s*pago)|super\b|supermerc|kibarato|cereais|atacad|assa[ií]|carrefour|hortifr|guanabara|prezunic|mundial|zona sul|extra\b/i],
+  ['compras','Compras e lojas', /tiktok|bytedance|shopee|mercadolivre|mercado\s*livre|amazon|shein|magalu|loja|store|renner|riachuelo|c&a|hnt/i],
+  ['saude','Saúde e beleza', /farm[aá]c|drogari|raia|pacheco|cl[ií]nica|automed|m[eé]dic|dent|sal[aã]o|unha|sobrancelha|cabel/i],
+  ['pix','Pix e transferências para pessoas', /transfer[eê]ncia enviada|pix enviado|^pix\b/i],
+];
+const DD_NAMES = Object.fromEntries(DD_GROUPS.map(g=>[g[0],g[1]]).concat([['outros','Outros']]));
+function ddGroup(e){ const n=(e.name||'').toLowerCase(), c=cleanName(e.name).toLowerCase();
+  for (const [k,,re] of DD_GROUPS) if (k!=='pix' && (re.test(c)||re.test(n))) return k;
+  return DD_GROUPS[5][2].test(n) ? 'pix' : 'outros'; }
+// data real da compra: no cartão vem do código da importação; na conta é o dia do lançamento
+function ddDate(o){ const e=o.e, a=accById(e.accountId);
+  if (a && a.kind==='card'){ const m=String(e.importKey||'').match(/\|(\d{4}-\d{2}-\d{2})\|/); return m?m[1]:null; }
+  return o.m+'-'+pad(o.day); }
+let DD_CACHE={k:null, v:null};
+function dayToDay(){
+  const key=[(S.settings||{}).rev, S.entries.length, TODAY_ISO, (S.settings||{}).ddOff].join('|');
+  if (DD_CACHE.k===key) return DD_CACHE.v;
+  const t0=new Date(+CUR.slice(0,4), +CUR.slice(5)-1, TODAY), from=new Date(t0); from.setDate(from.getDate()-59);
+  let fromIso=isoOf(from); const b0=effBase()+'-01'; if (b0>fromIso) fromIso=b0;
+  // fora da análise: investimentos, parcelas/dívidas, pagamento de fatura e gastos de outras pessoas
+  const NOT_DAY=/pagamento efetuado|pagamento de fatura|pgto\.? fatura|fatura|boleto|aplica[cç][aã]o|resgate|caixinha/i;
+  const real=S.entries.filter(e=>e.kind==='out' && e.type==='single' && !e.virtual && !e.vault && !e.fat && !e.reimbursementFor && !e.planId && e.whoUsed!=='other' && !['metas','futuro'].includes(e.cat||inferCat(e)) && !NOT_DAY.test(e.name||''));
+  const items=[];
+  for (let m=fromIso.slice(0,7); m<=CUR; m=addM(m,1)){
+    for (const o of occurrences(m, real)){
+      const a=accById(o.e.accountId), card=!!(a && a.kind==='card');
+      if (!card && !o.e.hist && !S.status[o.e.id+'|'+m]) continue; // na conta: só o que já saiu de verdade
+      const d=ddDate(o); if (!d || d<fromIso || d>TODAY_ISO) continue;
+      const g=ddGroup(o.e), pont = g!=='mercado' && o.amount>=150;
+      items.push({o, d, g, card, pont, amount:o.amount, acc:o.e.accountId||null, dow:new Date(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)).getDay(), name:cleanName(o.e.name)});
+    }
+  }
+  // a janela começa no primeiro gasto encontrado: dias antes de você começar a lançar não puxam a média para baixo
+  const first=items.map(x=>x.d).sort()[0];
+  if (first && first>fromIso){ fromIso=first; }
+  const days=Math.max(1, Math.round((t0-new Date(+fromIso.slice(0,4), +fromIso.slice(5,7)-1, +fromIso.slice(8,10)))/864e5)+1);
+  const base=items.filter(x=>!x.pont), cash=base.filter(x=>!x.card);
+  const sum=a=>r2(a.reduce((s,x)=>s+x.amount,0));
+  const groups=Object.keys(DD_NAMES).map(k=>{ const it=base.filter(x=>x.g===k); return {k, name:DD_NAMES[k], total:sum(it), n:it.length, perDay:sum(it)/days, avg:it.length?sum(it)/it.length:0,
+    wk:sum(it.filter(x=>x.dow>0&&x.dow<6)), we:sum(it.filter(x=>x.dow===0||x.dow===6))}; }).filter(g=>g.n).sort((a,b)=>b.total-a.total);
+  // quantos de cada dia da semana existem na janela
+  const nDow=[0,0,0,0,0,0,0]; for (let i=0;i<days;i++){ const d=new Date(t0); d.setDate(d.getDate()-i); nDow[d.getDay()]++; }
+  const byDow=[0,1,2,3,4,5,6].map(w=>sum(base.filter(x=>x.dow===w))/Math.max(1,nDow[w]));
+  const rate={}; for (const x of cash){ const k=x.acc||'_'; (rate[k]=rate[k]||[0,0,0,0,0,0,0])[x.dow]+=x.amount; }
+  for (const k in rate) rate[k]=rate[k].map((v,w)=>r2(v/Math.max(1,nDow[w])));
+  const daily=sum(base)/days, cashDaily=sum(cash)/days;
+  const v={fromIso, days, items, base, groups, byDow, rate, daily, cashDaily, cardDaily:daily-cashDaily, monthly:daily*30.4, pont:items.filter(x=>x.pont).sort((a,b)=>b.amount-a.amount), ok: days>=10 && base.length>=5};
+  DD_CACHE={k:key, v}; return v;
+}
+// estimativa diária que entra na previsão: de amanhã até 11 meses à frente, por conta e dia da semana
+let DD_EST={k:null, v:[]};
+function ddEntries(){
+  if ((S.settings||{}).ddOff) return [];
+  const D=dayToDay(); if (!D.ok) return [];
+  if (DD_EST.k===DD_CACHE.k) return DD_EST.v;
+  const out=[], end=addM(CUR,11);
+  for (let m=CUR; m<=end; m=addM(m,1)){
+    const dim=daysIn(m);
+    for (let d=(m===CUR?TODAY+1:1); d<=dim; d++){ const w=dowOf(m,d);
+      for (const acc in D.rate){ const v=D.rate[acc][w]; if (v>=0.5) out.push({id:'dd_'+m+'_'+d+'_'+acc, kind:'out', type:'single', name:'Dia a dia (estimado)', start:m, day:d, amount:v, cat:'estilo', virtual:true, est:true, accountId:acc==='_'?null:acc, method:'Estimado'}); } }
+  }
+  DD_EST={k:DD_CACHE.k, v:out}; return out;
+}
+function ddLine(){ const D=dayToDay(); if (!D.ok) return ''; return `${fmt(r2(D.daily))}/dia (≈ R$ ${fmtInt(D.monthly)}/mês)`; }
+function openDD(){
+  const D=dayToDay(), box=$('#dd-body'); const WDL=['dom','seg','ter','qua','qui','sex','sáb'];
+  if (!D.ok){ box.innerHTML=`<div class="sub">Ainda há poucos gastos para analisar (${D.base.length} em ${D.days} dias). Assim que tiver uns 10 dias de gastos lançados ou importados, a análise aparece aqui.</div>`; $('#m-dd').hidden=false; return; }
+  const max=Math.max(...D.groups.map(g=>g.total),1), maxW=Math.max(...D.byDow,1);
+  const tr=D.groups.find(g=>g.k==='transp');
+  const tips=[];
+  if (tr) tips.push(`Transporte: ${tr.n} ${tr.n===1?'corrida/gasto':'corridas/gastos'} em ${D.days} dias, ${fmt(r2(tr.avg))} em média cada. Nos dias úteis dá ${fmt(r2(tr.wk/Math.max(1,Math.round(D.days*5/7))))} por dia${tr.we>0?`; no fim de semana, ${fmt(r2(tr.we/Math.max(1,Math.round(D.days*2/7))))}`:''}.`);
+  const top=D.groups[0]; if (top && top.k!=='transp') tips.push(`O que mais pesa: ${top.name.toLowerCase()}, ${fmt(Math.round(top.perDay*30.4))} por mês.`);
+  const hiW=D.byDow.indexOf(Math.max(...D.byDow)); tips.push(`Seu dia mais caro da semana é ${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][hiW]} (${fmt(r2(D.byDow[hiW]))} em média).`);
+  if (D.cardDaily>0.5) tips.push(`${fmt(r2(D.cardDaily))}/dia disso é no cartão: entra nas faturas, que já aparecem na previsão quando importadas.`);
+  box.innerHTML = `
+    <div class="dd-kpis"><div><span class="sub">Média por dia</span><b class="num">${fmt(r2(D.daily))}</b></div><div><span class="sub">Por mês</span><b class="num">R$ ${fmtInt(D.monthly)}</b></div><div><span class="sub">Analisados</span><b class="num">${D.days} dias</b></div></div>
+    <div class="sub">Gastos avulsos de ${D.fromIso.split('-').reverse().join('/')} até hoje: tudo o que não é recorrente nem parcelado. Pontuais (R$ 150 ou mais, fora do mercado) ficam fora da média.</div>
+    <div class="label">Por tipo de gasto</div>
+    <div class="dd-bars">${D.groups.map(g=>`<div class="dd-row"><span class="n">${esc(g.name)}<span class="sub">${g.n} · ${fmt(r2(g.avg))} em média</span></span><span class="bar"><i style="width:${(g.total/max*100).toFixed(1)}%"></i></span><span class="num v">R$ ${fmtInt(g.perDay*30.4)}<span class="sub">/mês</span></span></div>`).join('')}</div>
+    <div class="label">Por dia da semana</div>
+    <div class="dd-week">${D.byDow.map((v,w)=>`<div class="${w===dowOf(CUR,TODAY)?'today':''}"><span class="col"><i style="height:${Math.max(4,v/maxW*100).toFixed(0)}%"></i></span><span class="num">${v>=1?Math.round(v):'0'}</span><span class="sub">${WDL[w]}</span></div>`).join('')}</div>
+    <div class="dd-tips">${tips.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+    ${D.pont.length?`<div class="label">Pontuais (fora da média)</div><div class="dd-pont">${D.pont.slice(0,8).map(x=>`<div><span>${esc(x.name)} <span class="sub">${x.d.slice(8,10)}/${x.d.slice(5,7)}</span></span><span class="num">${fmt(x.amount)}</span></div>`).join('')}</div>`:''}
+    <label class="switch"><input type="checkbox" id="dd-on" ${(S.settings||{}).ddOff?'':'checked'}><span></span>Usar essa média na previsão (sobra, termômetro e desafio)</label>
+    <div class="sub" style="margin-top:-6px">Ligado, o app já desconta o seu dia a dia de amanhã em diante, por conta e por dia da semana. Os gastos de verdade continuam entrando normalmente e a média se ajusta sozinha.</div>`;
+  $('#dd-on').onchange=ev=>{ S.settings.ddOff=!ev.target.checked; commit(); toast(ev.target.checked?'Dia a dia incluído na previsão':'Dia a dia fora da previsão'); };
+  $('#m-dd').hidden=false;
+}
+
+document.addEventListener('click', ev=>{ const b=ev.target.closest && ev.target.closest('[data-dd-open]'); if (b){ ev.preventDefault(); close(); setTimeout(openDD, 60); } });
 /* ---------- PWA: service worker e instalação ---------- */
 let deferredPrompt=null;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
