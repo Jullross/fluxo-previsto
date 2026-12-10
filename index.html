@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
 /* Layout: coluna única — cabeçalho com alertas/tema/bancos/exportar, régua de meses fixa, alertas, panorama, termômetro, cards, renda, abas (lançamentos, calendário, dívidas) */
@@ -804,7 +804,18 @@ button:active:not(:disabled),.btn:active:not(:disabled),label.btn:active{transfo
 .accent-sw button.on{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
 
 /* ===== Tela de entrada ===== */
-body.locked > :not(#auth):not(.toast):not(.overlay){display:none!important}
+body.locked > :not(#auth):not(.toast):not(.overlay):not(#boot){display:none!important}
+#boot{display:none}
+body.booting > :not(#boot){display:none!important}
+body.booting #boot{display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:var(--bg)}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px;animation:bootIn .35s ease both}
+.boot-in img{border-radius:16px}
+.boot-t{font-size:20px;font-weight:700;color:var(--fg)}
+.boot-bar{width:120px;height:3px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.boot-bar i{display:block;width:40%;height:100%;border-radius:inherit;background:var(--accent);animation:bootBar 1.1s ease-in-out infinite}
+@keyframes bootBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes bootIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.boot-bar i{animation:none;width:100%}.boot-in{animation:none}}
 body:not(.locked) #auth{display:none!important}
 .auth-wrap{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .auth-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px -20px var(--shadow)}
@@ -1003,6 +1014,13 @@ body:not(.locked) #auth{display:none!important}
 </style>
 </head>
 <body class="locked">
+<script>
+/* Antes de desenhar a tela: se já existe uma sessão salva neste aparelho, mostra a abertura (logo) em vez do login,
+   que só aparece se a sessão não for confirmada. Em 8 s, no pior caso, a abertura sai sozinha. */
+try { if (Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)) || localStorage.getItem('fp-session')) document.body.classList.add('booting'); } catch(e) {}
+setTimeout(function(){ document.body.classList.remove('booting'); }, 8000);
+</script>
+<div id="boot" aria-live="polite" aria-label="Abrindo o Fluxo Previsto"><div class="boot-in"><img src="icons/icon-192.png" alt="" width="64" height="64"><div class="disp boot-t">Fluxo Previsto</div><div class="boot-bar"><i></i></div></div></div>
 <!-- ===================== Tela de entrada ===================== -->
 <div id="auth" class="auth-wrap">
   <div class="auth-card">
@@ -4487,7 +4505,7 @@ document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState
 let authTab='in', recovering=false;
 function authMsg(text, kind){ const m=$('#auth-msg'); if (!text){ m.hidden=true; return; } m.textContent=text; m.className='auth-msg '+(kind||'err'); m.hidden=false; }
 function showAuth(t){
-  document.body.classList.add('locked'); close();
+  document.body.classList.remove('booting'); document.body.classList.add('locked'); close();
   authTab=t||authTab;
   $$('#auth-tabs [data-at]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.at===authTab)));
   $('#auth-tabs').hidden = authTab==='newpass' || authTab==='rec';
@@ -4543,7 +4561,7 @@ async function startApp(user, fresh){
   REV_HI=0; S = local || (user.id==='demo' ? seed() : emptyState()); seenRev();
   if (!local) lsSet(DATA_KEY, JSON.stringify(S));
   sel=CUR; selDay=TODAY;
-  document.body.classList.remove('locked'); authMsg('');
+  document.body.classList.remove('locked','booting'); authMsg('');
   renderAccount(); render(); window.scrollTo(0,0);
   if (user.provider==='cloud'){ Sync.set('syncing'); await Sync.pull(); DATA_READY=true; render(); Live.start(user); OF.check().then(()=>autoOF()); PDFI.check(); } else Sync.set(user.provider==='demo'?'local':'local');
   if (fresh && user.provider!=='demo') setTimeout(()=>{ openSettings(); toast('Bem-vinda(o)! Comece pelo saldo de hoje e pelo mês de partida.'); }, 300);
