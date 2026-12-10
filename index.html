@@ -1028,6 +1028,13 @@ body:not(.locked) #auth{display:none!important}
 .mh-dd{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:10px;border:0;background:none;padding:0;color:var(--muted);font-size:13px;text-align:left}
 .mh-dd b{color:var(--fg)}
 .item.dd-sum{width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);cursor:pointer}
+
+.dd-hero{display:flex;flex-direction:column;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dd-hero b{font-size:28px;font-weight:600;color:var(--fg)} .dd-hero b span{font-size:15px;font-weight:500;color:var(--muted)}
+.dd-list{display:flex;flex-direction:column}
+.dd-list > div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.dd-list > div:last-child{border-bottom:0}
+.dd-list b{font-weight:600;white-space:nowrap} .dd-list b .sub{font-weight:400;font-size:12px}
 /* ===== Impressão / salvar como PDF pelo navegador ===== */
 @media print{
   :root{--bg:#fff;--surface:#fff;--surface-2:#f2f3f6;--line:#d9dde6;--fg:#141922;--muted:#566074;--faint:#949cad;--accent:#0d9488;--accent-ink:#fff;--cal-bal:#0369a1;--go-text:#047857;--stop-text:#dc2626;--care-text:#b45309;color-scheme:light}
@@ -1665,7 +1672,7 @@ setTimeout(function(){ document.body.classList.remove('booting'); }, 8000);
 <div class="overlay" id="m-dd" hidden>
   <div class="sheet flex flex-col gap-4">
     <div class="flex items-center justify-between">
-      <div><h3 class="disp text-xl font-bold">Seu dia a dia</h3><div class="sub">Como você gasta de verdade no que não é fixo</div></div>
+      <h3 class="disp text-xl font-bold">Seu dia a dia</h3>
       <button type="button" class="btn btn-ghost" data-close aria-label="Fechar"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="flex flex-col gap-4" id="dd-body"></div>
@@ -2419,7 +2426,7 @@ function renderMHome(r){
     const budget = Math.max(0, h.teto)*7, pct = budget>0 ? Math.min(100, spent/budget*100) : (spent>0?100:0);
     const lvl = pct>=100?'stop':pct>=75?'care':'go';
     const ddl = (S.settings||{}).ddOff ? '' : ddLine();
-    $('#mh-week').innerHTML = `<div class="mh-week"><div class="mh-row"><span class="mh-cap">Esta semana</span><span class="num mh-cap sm">${fmt(r2(spent))} de ${fmt(r2(budget))}</span></div><div class="mh-bar"><i class="${lvl}" style="width:${pct.toFixed(1)}%"></i></div></div>${ddl?`<button type="button" class="mh-dd" data-dd-open><span>Seu dia a dia: <b class="num">${ddl}</b> já na previsão</span><span class="c-acc">ver análise ›</span></button>`:`<button type="button" class="mh-dd" data-dd-open><span>Análise do seu dia a dia</span><span class="c-acc">ver ›</span></button>`}`;
+    $('#mh-week').innerHTML = `<div class="mh-week"><div class="mh-row"><span class="mh-cap">Esta semana</span><span class="num mh-cap sm">${fmt(r2(spent))} de ${fmt(r2(budget))}</span></div><div class="mh-bar"><i class="${lvl}" style="width:${pct.toFixed(1)}%"></i></div></div>`;
   } else $('#mh-week').innerHTML='';
   const pick = row => row ? row.outs.filter(o=>!o.done && !o.e.virtual && !o.e.vault && o.e.fat!=='adj' && o.e.id!=='__sim').sort((a,b)=>a.day-b.day) : [];
   let items = pick(r);
@@ -2757,7 +2764,6 @@ function renderLista(r){
   const histOutHTML = hOut.length ? histHead(hOut.length, hOut.reduce((a,o)=>a+o.amount,0)) + hOut.map(o=>itemHTML(o)).join('') : '';
   const noOut = hOut.length && !outs.length;
   $('#list-out').innerHTML = noOut ? histOutHTML : (LF==='conta' ? list(outs,'Nada a pagar pela conta neste mês.') + (r.outs.length>outs.length?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">As compras no cartão estão em <button type="button" class="link-btn" data-lf-go="fat" style="color:var(--accent);font-weight:600">Faturas de Cartão</button>.</div>`:'') : listOutsGrouped(r,'Nada a pagar neste mês.')) + histOutHTML;
-  if (estO.length) $('#list-out').insertAdjacentHTML('beforeend', `<button type="button" class="item dd-sum" data-dd-open><span class="xfer-ic">${ic('trend',14)}</span><div class="body"><div class="name"><span>Dia a dia estimado</span></div><div class="sub">${estO.length} ${estO.length===1?'dia':'dias'} à frente · média dos seus gastos avulsos · toque para ver a análise</div></div><div class="amt num">−${fmt(r2(estO.reduce((a,o)=>a+o.amount,0)))}</div></button>`);
 }
 $$('#lf-seg [data-lf]').forEach(b=>b.onclick=()=>{ LF=b.dataset.lf; pref('lf',LF); render(); animateIn($('#view-lista')); });
 function renderTabs(r){
@@ -2902,7 +2908,7 @@ function renderCal(r){
   const PLD={}; for (const p of plans()) if (!p.done){ const a1=planDate(p), b1=p.when==='range'?(p.to||a1):a1; if (!a1) continue; for (let d=1; d<=dim; d++){ const iso=r.m+'-'+pad(d); if (iso>=a1 && iso<=b1) (PLD[d]=PLD[d]||[]).push(p.name); } }
   for (let i=0;i<first;i++) h+='<div></div>';
   for (let d=1; d<=dim; d++){
-    const isToday = r.m===CUR && d===TODAY, past = r.m<CUR || (r.m===CUR && d<TODAY), b=r.days[d], fi=r.dayIn[d], fo=r.dayOut[d];
+    const isToday = r.m===CUR && d===TODAY, past = r.m<CUR || (r.m===CUR && d<TODAY), b=r.days[d], fi=r.dayIn[d], fo=r2(r.dayOut[d] - r.o.filter(o=>o.day===d && o.e.est).reduce((a,o)=>a+o.amount,0));
     const prev = d===1 ? r.start : r.days[d-1], delta = r2(b-prev);
     const vault = r.o.filter(o=>o.day===d && o.e.vault).reduce((s,o)=>s+o.amount,0);
     const state = PRE ? 'pre' : b<0 ? 'neg' : b<cushion ? 'lowbal' : (fi>0 && delta>0) ? 'up' : '';
@@ -2938,7 +2944,6 @@ function renderCal(r){
       <div class="flex gap-2"><button class="btn" data-newday="in">+ Entrada neste dia</button><button class="btn btn-primary" data-newday="out">+ Gasto neste dia</button></div>
     </div>
     ${items.length || !XS.some(o=>o.day===selDay) ? list(items,'Nenhum lançamento neste dia.') : ''}${XS.filter(o=>o.day===selDay).map(xferItemHTML).join('')}
-    ${estDay>0?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">Dia a dia estimado neste dia: <b class="num">${fmt(r2(estDay))}</b> (média dos seus gastos avulsos) <button type="button" class="link-btn" data-dd-open style="color:var(--accent);font-weight:600">ver análise</button></div>`:''}
     ${(PLD[selDay]||[]).length?`<div class="px-4 py-3 sub" style="border-top:1px solid var(--line)">${ic('flag',13)} Plano: ${esc(PLD[selDay].join(', '))} <button type="button" class="link-btn" data-go-plans style="color:var(--accent);font-weight:600">ver planos</button></div>`:''}
     <div style="border-top:1px solid var(--line)">${PRE?preNote:summary}</div>`;
   dp.querySelectorAll('[data-newday]').forEach(b=>b.onclick=()=>openEntry(null, r.m, b.dataset.newday, selDay));
@@ -5061,27 +5066,15 @@ function ddEntries(){
 }
 function ddLine(){ const D=dayToDay(); if (!D.ok) return ''; return `${fmt(r2(D.daily))}/dia (≈ R$ ${fmtInt(D.monthly)}/mês)`; }
 function openDD(){
-  const D=dayToDay(), box=$('#dd-body'); const WDL=['dom','seg','ter','qua','qui','sex','sáb'];
-  if (!D.ok){ box.innerHTML=`<div class="sub">Ainda há poucos gastos para analisar (${D.base.length} em ${D.days} dias). Assim que tiver uns 10 dias de gastos lançados ou importados, a análise aparece aqui.</div>`; $('#m-dd').hidden=false; return; }
-  const max=Math.max(...D.groups.map(g=>g.total),1), maxW=Math.max(...D.byDow,1);
-  const tr=D.groups.find(g=>g.k==='transp');
-  const tips=[];
-  if (tr) tips.push(`Transporte: ${tr.n} ${tr.n===1?'corrida/gasto':'corridas/gastos'} em ${D.days} dias, ${fmt(r2(tr.avg))} em média cada. Nos dias úteis dá ${fmt(r2(tr.wk/Math.max(1,Math.round(D.days*5/7))))} por dia${tr.we>0?`; no fim de semana, ${fmt(r2(tr.we/Math.max(1,Math.round(D.days*2/7))))}`:''}.`);
-  const top=D.groups[0]; if (top && top.k!=='transp') tips.push(`O que mais pesa: ${top.name.toLowerCase()}, ${fmt(Math.round(top.perDay*30.4))} por mês.`);
-  const hiW=D.byDow.indexOf(Math.max(...D.byDow)); tips.push(`Seu dia mais caro da semana é ${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][hiW]} (${fmt(r2(D.byDow[hiW]))} em média).`);
-  if (D.cardDaily>0.5) tips.push(`${fmt(r2(D.cardDaily))}/dia disso é no cartão: entra nas faturas, que já aparecem na previsão quando importadas.`);
+  const D=dayToDay(), box=$('#dd-body');
+  if (!D.ok){ box.innerHTML=`<div class="sub">Ainda há poucos gastos para analisar. Com uns 10 dias de gastos lançados, aparece aqui quanto você gasta no dia a dia.</div>`; $('#m-dd').hidden=false; return; }
+  const on=!(S.settings||{}).ddOff, wk=x=>fmt(Math.round(x*7));
   box.innerHTML = `
-    <div class="dd-kpis"><div><span class="sub">Média por dia</span><b class="num">${fmt(r2(D.daily))}</b></div><div><span class="sub">Por mês</span><b class="num">R$ ${fmtInt(D.monthly)}</b></div><div><span class="sub">Analisados</span><b class="num">${D.days} dias</b></div></div>
-    <div class="sub">Gastos avulsos de ${D.fromIso.split('-').reverse().join('/')} até hoje: tudo o que não é recorrente nem parcelado. Pontuais (R$ 150 ou mais, fora do mercado) ficam fora da média.</div>
-    <div class="label">Por tipo de gasto</div>
-    <div class="dd-bars">${D.groups.map(g=>`<div class="dd-row"><span class="n">${esc(g.name)}<span class="sub">${g.n} · ${fmt(r2(g.avg))} em média</span></span><span class="bar"><i style="width:${(g.total/max*100).toFixed(1)}%"></i></span><span class="num v">R$ ${fmtInt(g.perDay*30.4)}<span class="sub">/mês</span></span></div>`).join('')}</div>
-    <div class="label">Por dia da semana</div>
-    <div class="dd-week">${D.byDow.map((v,w)=>`<div class="${w===dowOf(CUR,TODAY)?'today':''}"><span class="col"><i style="height:${Math.max(4,v/maxW*100).toFixed(0)}%"></i></span><span class="num">${v>=1?Math.round(v):'0'}</span><span class="sub">${WDL[w]}</span></div>`).join('')}</div>
-    <div class="dd-tips">${tips.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-    ${D.pont.length?`<div class="label">Pontuais (fora da média)</div><div class="dd-pont">${D.pont.slice(0,8).map(x=>`<div><span>${esc(x.name)} <span class="sub">${x.d.slice(8,10)}/${x.d.slice(5,7)}</span></span><span class="num">${fmt(x.amount)}</span></div>`).join('')}</div>`:''}
-    <label class="switch"><input type="checkbox" id="dd-on" ${(S.settings||{}).ddOff?'':'checked'}><span></span>Usar essa média na previsão (sobra, termômetro e desafio)</label>
-    <div class="sub" style="margin-top:-6px">Ligado, o app já desconta o seu dia a dia de amanhã em diante, por conta e por dia da semana. Os gastos de verdade continuam entrando normalmente e a média se ajusta sozinha.</div>`;
-  $('#dd-on').onchange=ev=>{ S.settings.ddOff=!ev.target.checked; commit(); toast(ev.target.checked?'Dia a dia incluído na previsão':'Dia a dia fora da previsão'); };
+    <div class="dd-hero"><span class="sub">Fora das contas fixas, você gasta em média</span><b class="num">${fmt(r2(D.daily))}<span> por dia</span></b><span class="sub">≈ ${wk(D.daily)} por semana · ${fmt(Math.round(D.monthly))} por mês</span></div>
+    <div class="dd-list">${D.groups.slice(0,5).map(g=>`<div><span>${esc(g.name.replace(/ \(.*\)/,''))}</span><b class="num">${fmt(Math.round(g.perDay*30.4))}<span class="sub">/mês</span></b></div>`).join('')}</div>
+    <div class="sub">${on?'Essa média já está descontada da sua previsão a partir de amanhã, então a sobra e o "pode gastar por dia" já contam com ela.':'Essa média não está na previsão.'} Gastos grandes e fora da rotina (R$ 150 ou mais) ficam de fora.</div>
+    <label class="switch"><input type="checkbox" id="dd-on" ${on?'checked':''}><span></span>Contar essa média na previsão</label>`;
+  $('#dd-on').onchange=ev=>{ S.settings.ddOff=!ev.target.checked; commit(); openDD(); };
   $('#m-dd').hidden=false;
 }
 
