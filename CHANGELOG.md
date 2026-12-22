@@ -2,6 +2,7 @@
 
 | Versão | Data | O que mudou |
 | --- | --- | --- |
+| v48 | 22/12/2026 | Pagamento de fatura saindo de outro banco não conta mais como gasto em dobro: reconhece o banco pelo nome no extrato (ex.: "BANCO IBI" = Bradesco, "ITAU UNIBANCO" = Itaú, sem depender de acento) e casa com o pagamento que já veio pelo lado do cartão |
 | v47 | 10/12/2026 | Seu dia a dia mais simples: só a média por dia (semana e mês) e os principais tipos de gasto, com a chave de contar na previsão; a estimativa some das listas, do calendário e do Início (continua dentro dos saldos) |
 | v46 | 10/12/2026 | Seu dia a dia: análise automática dos gastos avulsos (até 60 dias) por tipo (transporte, comida fora, mercado, compras, saúde, Pix), por dia da semana e com os pontuais à parte; a média por conta e dia da semana entra na previsão de amanhã em diante (pode desligar), deixando sobra, termômetro, "pode gastar por dia" e desafio com o ritmo real. Recalcula sozinha a cada lançamento |
 | v45 | 10/12/2026 | Abertura: com a sessão salva no aparelho, o app mostra o logo enquanto confere a conta e vai direto para o Início, sem piscar a tela de login; sem sessão, o login aparece na hora. Bibliotecas de PDF carregam depois, sem atrasar a abertura |

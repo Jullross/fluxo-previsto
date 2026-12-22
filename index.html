@@ -1809,6 +1809,12 @@ let REV_HI=0;
 function seenRev(){ if (S && S.settings) REV_HI=Math.max(REV_HI, +S.settings.rev||0); }
 function save(){ if (S && S.settings){ const r=Math.max(+S.settings.rev||0, REV_HI)+1; S.settings.rev=r; REV_HI=r; } try { localStorage.setItem(DATA_KEY, JSON.stringify(S)); localStorage.setItem(DATA_KEY+':savedAt', new Date().toISOString()); } catch(e) {} Sync.schedule(); }
 function valid(d){ return d && Array.isArray(d.entries) && d.settings && /^\d{4}-\d{2}$/.test(d.settings.baseMonth||'') && typeof d.status==='object'; }
+// Nomes pelos quais cada banco aparece no extrato de outra conta (ex.: a fatura Bradesco é paga a "BANCO IBI")
+const noAcc = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const BANK_ALIAS = {bradesco:['bradesco','banco ibi','ibi s','bradescard'], itau:['itau','unibanco'], nubank:['nubank','nu pagamentos'], picpay:['picpay'], inter:['banco inter'], santander:['santander'], c6:['c6 bank','banco c6'], caixa:['caixa economica'], 'banco do brasil':['banco do brasil'], mercado:['mercado pago'], neon:['neon']};
+function bankWords(name){ const n=noAcc(cleanAccName(name)), w=[n.split(' ')[0]].filter(x=>x.length>2);
+  for (const [k,al] of Object.entries(BANK_ALIAS)) if (n.includes(k) || al.some(x=>n.includes(x))) w.push(...al);
+  return [...new Set(w)]; }
 function migrate(d){
   d.version=3; d.settings.targets = {...DEFAULT_TARGETS, ...(d.settings.targets||{})};
   { const early = earliestStart(d.entries); if (early && early < d.settings.baseMonth) d.settings.baseMonth = early; }
@@ -3745,13 +3751,16 @@ function buildRows(raw){
       const pm=r.date.slice(0,7), cands=[pm, addM(pm,-1)].map(x=>({m:x, dist:Math.abs(daysBetween(x+'-'+pad(fatDue(a,x)), r.date))})).sort((x,y)=>x.dist-y.dist);
       const fm=cands[0].m; fatPay={cardId:a.id, m:fm, total:fatTotal(a,fm), from:null};
     } else if (!card && kind==='out' && !match){
-      const cards=S.accounts.filter(x=>x.kind==='card'), d=String(r.desc||'').toLowerCase();
-      const byName=cards.filter(c=>d.includes(cleanAccName(c.name).toLowerCase().split(' ')[0]));
-      const looks=/fatura|cart[aã]o|pgto.*cart|pag.*cart/i.test(d);
+      const cards=S.accounts.filter(x=>x.kind==='card'), d=noAcc(r.desc);
+      const byName=cards.filter(c=>bankWords(c.name).some(w=>d.includes(w)));
+      const looks=/fatura|cartao|pgto.*cart|pag.*cart/.test(d), paidLike=/pagamento|pgto|fatura/.test(d);
       for (const c of (byName.length?byName:cards)){
-        for (const fm of [m, addM(m,-1)]){ const tot=fatTotal(c,fm); if (!(tot>0)) continue;
-          const close = Math.abs(tot-amount) <= Math.max(1, tot*0.02);
-          if ((looks && (byName.length || close)) || (close && byName.length)){ fatPay={cardId:c.id, m:fm, total:tot, from:a.id}; break; } }
+        for (const fm of [m, addM(m,-1)]){ const tot=fatTotal(c,fm), fr=(S.faturas||{})[c.id+'|'+fm];
+          // a fatura já tem um pagamento desse mesmo valor (visto pelo lado do cartão): é o mesmo pagamento, saindo da conta
+          const samePaid = paidLike && fr && fr.paid>0 && Math.abs(fr.paid-amount)<0.01;
+          if (!(tot>0) && !samePaid) continue;
+          const close = tot>0 && Math.abs(tot-amount) <= Math.max(1, tot*0.02);
+          if (samePaid || (looks && (byName.length || close)) || (close && (byName.length || paidLike))){ fatPay={cardId:c.id, m:fm, total:tot, from:a.id}; break; } }
         if (fatPay) break;
       }
     }
@@ -3883,7 +3892,8 @@ function doImport(opt){
         if (re && re.changes){ re.changes=re.changes.filter(c=>c.from<mm); re.changes.push({from:mm, amount:r.amount}); re.changes.sort((x,y)=>x.from<y.from?-1:1); } }
       continue; }
     if (r.fatPay){ const c=accById(r.fatPay.cardId), k=c.id+'|'+r.fatPay.m, prev=(S.faturas||{})[k];
-      const paid = prev && prev.src!=='manual' && prev.keys && prev.keys.includes(r.importKey) ? prev.paid : r2((prev&&prev.src!=='manual'?prev.paid:0)+r.amount);
+      const seen = prev && prev.src!=='manual' && ((prev.keys && prev.keys.includes(r.importKey)) || Math.abs((prev.paid||0)-r.amount)<0.01);
+      const paid = seen ? prev.paid : r2((prev&&prev.src!=='manual'?prev.paid:0)+r.amount);
       // pagou o total ou mais: fatura paga. Pagou menos: o resto vai para o mês seguinte.
       setFatPayment(c, r.fatPay.m, r.fatPay.total>0 ? Math.min(paid, r.fatPay.total) : paid, 0, r.fatPay.from, 'import');
       S.faturas[k].keys = [...new Set([...(prev&&prev.keys||[]), r.importKey])];
